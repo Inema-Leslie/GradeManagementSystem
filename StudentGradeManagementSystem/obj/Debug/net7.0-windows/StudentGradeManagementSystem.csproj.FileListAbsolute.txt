@@ -1,0 +1,14 @@
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\bin\Debug\net7.0-windows\StudentGradeManagementSystem.exe
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\bin\Debug\net7.0-windows\StudentGradeManagementSystem.deps.json
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\bin\Debug\net7.0-windows\StudentGradeManagementSystem.runtimeconfig.json
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\bin\Debug\net7.0-windows\StudentGradeManagementSystem.dll
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\bin\Debug\net7.0-windows\StudentGradeManagementSystem.pdb
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\obj\Debug\net7.0-windows\StudentGradeManagementSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\obj\Debug\net7.0-windows\StudentGradeManagementSystem.AssemblyInfoInputs.cache
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\obj\Debug\net7.0-windows\StudentGradeManagementSystem.AssemblyInfo.cs
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\obj\Debug\net7.0-windows\StudentGradeManagementSystem.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\obj\Debug\net7.0-windows\StudentGradeManagementSystem.dll
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\obj\Debug\net7.0-windows\refint\StudentGradeManagementSystem.dll
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\obj\Debug\net7.0-windows\StudentGradeManagementSystem.pdb
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\obj\Debug\net7.0-windows\StudentGradeManagementSystem.genruntimeconfig.cache
+C:\Users\LENOVO\OneDrive\Desktop\StudentGradeManagementSystem\StudentGradeManagementSystem\obj\Debug\net7.0-windows\ref\StudentGradeManagementSystem.dll
