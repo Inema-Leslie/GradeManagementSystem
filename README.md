@@ -1,157 +1,285 @@
-Student Grade Management System
-Project Overview
-A C# Windows Forms application for managing student grades and records. This system demonstrates key programming concepts including data structures, exception handling, object-oriented programming, and UI development.
+# Student Grade Management System
 
-Features
-Core Functionality
-Add Students: Record student names and grades with validation
+A comprehensive C# Windows Forms application for managing student grades and records. This system demonstrates key programming concepts including data structures, exception handling, object-oriented programming, and desktop UI development.
 
-View All Students: Display complete list of students and their grades
+---
 
-Search Students: Find specific students by name with error handling
+## Table of Contents
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [Technical Implementation](#technical-implementation)
+- [Prerequisites](#prerequisites)
+- [Installation and Setup](#installation-and-setup)
+- [Project Structure](#project-structure)
+- [Usage Guide](#usage-guide)
+- [Code Examples](#code-examples)
+- [Requirements Matrix](#requirements-matrix)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+- [License](#license)
+- [Author](#author)
 
-Calculate Average: Compute the class average grade using LINQ
+---
 
-Highest/Lowest Grades: Identify top and bottom performing students using Max() and Min() methods
+## Project Overview
 
-Technical Implementation
-Dictionary Collection: Stores student data with O(1) lookup performance
+The Student Grade Management System is a desktop application built with C# and Windows Forms that allows educators to efficiently manage student academic records. The application provides functionality for adding students, recording grades, searching records, and calculating class statistics.
 
-Struct Data Type: Student records implemented as value types
+**Purpose**: This project was developed to demonstrate proficiency in:
+- C# programming fundamentals
+- Data structures (Dictionary, List)
+- Object-oriented programming
+- Exception handling
+- Windows Forms development
+- LINQ operations
+- Git version control
 
-Enumeration: Grade categories with descriptive labels
+---
 
-Exception Handling: Comprehensive try-catch blocks for all error scenarios
+## Features
 
-LINQ Queries: Average, Max, and Min operations on collection values
+### Core Functionality
 
-Windows Forms: Tabbed interface with status notifications
+| Feature | Description | User Interaction |
+|---------|-------------|------------------|
+| **Add Student** | Record student name and grade with validation | Form input with real-time validation |
+| **View All Students** | Display complete list of students and grades | ListBox with refresh capability |
+| **Search Students** | Find specific students by name | Search box with result dialog |
+| **Calculate Average** | Compute class average grade | One-click calculation |
+| **Highest Grade** | Identify top performing student | Automatic display |
+| **Lowest Grade** | Identify bottom performing student | Automatic display |
+| **Remove Student** | Delete student records | Selection-based removal with confirmation |
 
-Error Handling Scenarios
-Empty student names
+### Error Handling Scenarios
 
-Invalid grade format (non-numeric input)
+The application gracefully handles the following error conditions:
 
-Grade values outside 0-100 range
+1. **Empty student names** - Prevents submission with validation message
+2. **Invalid grade format** - Non-numeric input detection
+3. **Grade out of range** - Values outside 0-100 are rejected
+4. **Duplicate entries** - Cannot add same student twice
+5. **Non-existent searches** - User-friendly not found message
+6. **Empty system operations** - Prevents calculations with no data
+7. **No selection actions** - Validates list selection before removal
 
-Duplicate student entries
+---
 
-Non-existent student searches
+## Technical Implementation
 
-Operations with no students in system
+### Architecture
+┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
+│ UI LAYER │────▶│ BUSINESS LAYER │────▶│ DATA LAYER │
+│ (MainForm) │ │ (GradeManager) │ │ (Dictionary) │
+└─────────────────┘ └─────────────────┘ └─────────────────┘
+│ │ │
+▼ ▼ ▼
+┌─────────────┐ ┌─────────────┐ ┌─────────────┐
+│User Input │ │Validation │ │Student Struct│
+│Display │ │Exceptions │ │Grade Enum │
+└─────────────┘ └─────────────┘ └─────────────┘
 
-No selection for remove operations
+### Key Technologies
 
-Prerequisites
-Windows operating system
+- **C# .NET 7.0** - Modern, cross-platform framework
+- **Windows Forms** - Desktop user interface
+- **LINQ** - Language Integrated Query for data operations
+- **Git** - Version control and collaboration
 
-.NET 7.0 SDK or later
+### Design Patterns
 
-Visual Studio 2022 (recommended) or VS Code
+- **Three-Tier Architecture** - Separation of UI, business logic, and data
+- **Service Layer** - Validation and grade management services
+- **Struct for DTOs** - Lightweight data transfer objects
+- **Enum for Constants** - Type-safe grade categories
 
-Installation and Setup
-Method 1: Visual Studio
-Clone the repository
+---
 
-text
+## Prerequisites
+
+### Required Software
+
+| Software | Version | Purpose |
+|----------|---------|---------|
+| Windows OS | 10 or 11 | Application platform |
+| .NET SDK | 7.0 or later | Development framework |
+| Visual Studio | 2022 (recommended) | IDE for development |
+| Git | 2.30 or later | Version control |
+
+### Verification Commands
+
+Run these commands to verify your setup:
+
+```bash
+# Check .NET version
+dotnet --version
+
+# Check Git version
+git --version
+
+# Verify Windows Forms is available
+dotnet new winforms --list
+
+Installation and setup
+
+Method 1
+
+1. Clone the repository 
+
 git clone https://github.com/Inema-Leslie/GradeManagementSystem.git
-Open the solution file
 
-text
+2.Open the project 
+
 cd GradeManagementSystem
 start StudentGradeManagementSystem.sln
-Build the solution (Ctrl+Shift+B)
 
-Run the application (F5)
-Method 2: Command Line
-Clone and navigate to project
+Restore NuGet packages
 
-text
-git clone https://github.com/Inema-Leslie/GradeManagementSystem.git
-cd GradeManagementSystem
-Build the project
+Right-click solution in Solution Explorer
 
-text
-dotnet build
+Select "Restore NuGet Packages"
+
+Build the solution
+
+Press Ctrl+Shift+B
+
+Or select Build → Build Solution
+
 Run the application
 
-text
+Press F5
+
+Or click the green "Start" button
+
+Method 2 
+
+Open folder in VS Code
+
+bash
+git clone https://github.com/Inema-Leslie/GradeManagementSystem.git
+cd GradeManagementSystem
+code .
+Install C# extension
+
+Open Extensions panel (Ctrl+Shift+X)
+
+Search for "C#"
+
+Install Microsoft C# extension
+
+Build and run
+
+bash
+dotnet build
 dotnet run
-Project Structure
-text
-StudentGradeManagementSystem/
-│
-├── Program.cs                 # Application entry point
-├── StudentGradeManagementSystem.csproj  # Project configuration
-│
-├── Models/                    # Data models
-│   ├── Student.cs            # Student struct definition
-│   └── GradeEnums.cs         # GradeCategory enum
-│
-├── Services/                  # Business logic
-│   ├── GradeManager.cs       # Core dictionary operations
-│   └── ValidationService.cs  # Input validation
-│
-├── UI/                       # Windows Forms
-│   ├── MainForm.cs          # Form behavior
-│   └── MainForm.Designer.cs # Form layout
-│
-└── Utils/                    # Helpers
-    └── Constants.cs         # Application constants
+
+
 Usage Guide
-Adding a Student
+1. Adding a Student
+Steps:
+
 Navigate to the "Add Student" tab
 
-Enter student name
+Enter the student's full name in the text field
 
-Enter grade (0-100)
+Enter a numeric grade between 0 and 100
 
-Click "Add Student"
+Click "Add Student" button
 
-Viewing All Students
-Go to "View Students" tab
+Validation Rules:
 
-Click "Refresh List"
+Student name cannot be empty
 
-Double-click any student for detailed view
+Grade must be a valid integer
 
-Searching for a Student
-Go to "Search" tab
+Grade must be between 0 and 100
 
-Enter student name
+Student name must be unique
 
-Click "Search"
+Expected Result:
 
-Viewing Statistics
-Go to "Statistics" tab
+Success message appears in green status bar
 
-View automatically updated statistics
+Input fields are cleared
 
-Click "Calculate Average" for manual calculation
-Troubleshooting
-Build Errors
-Ensure .NET 7.0 SDK is installed: dotnet --version
+Student count updates
 
-Verify TargetFramework in .csproj is set to net7.0-windows
+2. Viewing All Students
+Steps:
 
-Clean and rebuild solution
+Navigate to the "View Students" tab
 
-Runtime Issues
-Confirm Windows Forms is enabled in your .NET installation
+Click "Refresh List" to load current data
 
-Run as administrator if encountering permission issues
+Browse the list of all students and grades
 
-Check that all input values meet validation requirements
+Additional Actions:
 
-License
-This project is submitted as part of academic coursework.
+Double-click any student to view detailed information
 
-Author
-Inema Amanda Leslie
+Select a student and click "Remove Selected" to delete
 
-Acknowledgements
-Intro to C#
+Grade category appears next to each grade
 
-.NET Documentation
+Display Format:
 
-Windows Forms Documentation
+text
+John Smith: 85 (Good)
+Jane Doe: 92 (Excellent)
+Bob Johnson: 67 (Satisfactory)
+3. Searching for a Student
+Steps:
+
+Navigate to the "Search" tab
+
+Enter the student's name in the search field
+
+Click "Search" button
+
+Results:
+
+Found: Dialog displays student details and grade category
+
+Not Found: Red status message indicates student doesn't exist
+
+4. Viewing Statistics
+Steps:
+
+Navigate to the "Statistics" tab
+
+View automatically updated metrics:
+
+Total number of students
+
+Class average grade
+
+Highest grade in class
+
+Lowest grade in class
+
+Click "Calculate Average" for manual refresh
+
+Statistical Methods:
+
+Average: students.Values.Average(s => s.Grade)
+
+Maximum: students.Values.Max(s => s.Grade)
+
+Minimum: students.Values.Min(s => s.Grade)
+
+5. Removing a Student
+Steps:
+
+Navigate to the "View Students" tab
+
+Select a student from the list
+
+Click "Remove Selected"
+
+Confirm deletion in the dialog
+
+Safety Features:
+
+Confirmation dialog prevents accidental deletion
+
+Cannot remove without selection
+List automatically refreshes after removal
